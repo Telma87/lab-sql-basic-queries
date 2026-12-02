@@ -32,13 +32,14 @@ SELECT COUNT(*) AS total_employees
 FROM staff;
 
 -- 5.3 - How many films are available for rent, and how many have been rented?
--- film copies in inventory
-SELECT COUNT(*) AS total_inventory
+SELECT COUNT(DISTINCT film_id) AS available_films
 FROM inventory;
 
--- rental films
-SELECT COUNT(*) AS total_rentals
-FROM rental;
+-- Number of different films that have been rented
+SELECT COUNT(DISTINCT inventory.film_id) AS rented_films
+FROM rental
+JOIN inventory
+ON rental.inventory_id = inventory.inventory_id;
 
 -- 5.4 - - How many distinct actor last names are there?
 SELECT COUNT(DISTINCT last_name) AS unique_last_names
